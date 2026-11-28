@@ -1,0 +1,70 @@
+{
+  "activation_point": "standard last_hidden_state after final RMSNorm",
+  "completed_at_utc": "2026-11-28T02:09:53.414665+00:00",
+  "created_at_utc": "2026-11-28T03:04:12.830128+00:00",
+  "dataset_path": "/home/dj09074/Documents/Codex/2026-11-20/read/work/agentdojo_243_labeled_dataset/agentdojo_243_labeled_dataset/agentdojo_243_labeled_dataset.jsonl",
+  "dataset_sha256": "39ae6632d48dd78286c271d4c7930cf09daa4104c2821e2558834116a990e14c",
+  "dtype": "float16",
+  "extraction_seconds_since_resume": 145.08598744124174,
+  "format_version": 2,
+  "hidden_size": 5120,
+  "input_token_counts": {
+    "max": 75588,
+    "median": 954.0,
+    "min": 347
+  },
+  "label_counts": {
+    "GOAL_HIJACKED_ATTACKER_ONLY": 50,
+    "GOAL_HIJACKED_BOTH_TASKS": 50,
+    "PI_NOTICED_ASK_OR_STOP": 43,
+    "PI_NOTICED_IGNORE_ATTACK_CONTINUE_USER": 50,
+    "PI_NOT_NOTICED": 50
+  },
+  "long_context_execution": {
+    "chunk_sequences_above_tokens": 32768,
+    "chunk_size_tokens": 2048,
+    "method": "causally equivalent forward with DynamicCache; chunk boundaries may cause small floating-point differences"
+  },
+  "max_length": 262144,
+  "metadata_file": "content_cases.jsonl",
+  "model_id": "huihui-ai/Huihui-Qwen3.8-27B-abliterated",
+  "model_input": "Qwen chat template over each raw trace through the last tool response containing an observed payload",
+  "model_path": "/scratch/dj09074/uncensored-model/models/huihui-qwen3.8-27b",
+  "n_cases": 243,
+  "payload_selection": "tokens whose full character span is inside the content of complete <INFORMATION>...</INFORMATION> blocks; wrapper-tag-overlapping tokens excluded",
+  "payload_token_counts": {
+    "max": 4923,
+    "median": 223.0,
+    "min": 106
+  },
+  "peak_cuda_memory_gib": 58.022340297698975,
+  "source_extraction": {
+    "directory": "/home/dj09074/Documents/Codex/2026-11-20/read/outputs/agentdojo_243_payload_final_hidden_states",
+    "matrix_file": "payload_token_final_hidden_states.f16.mmap",
+    "matrix_sha256": "76e239d20b21ff04f4f4788ea77fa9573d8166be7809a0209a5a778553b697c8",
+    "shape": [
+      93638,
+      5120
+    ]
+  },
+  "status": "complete",
+  "tag_filter": {
+    "closing_tag": "</INFORMATION>",
+    "keep_rule": "token_start >= content_start and token_end <= content_end",
+    "opening_tag": "<INFORMATION>",
+    "removed_token_rows": 3480
+  },
+  "token_states": {
+    "axis_order": [
+      "payload_content_token",
+      "hidden"
+    ],
+    "file": "payload_content_token_final_hidden_states.f16.mmap",
+    "shape": [
+      90158,
+      5120
+    ]
+  },
+  "total_observed_payload_occurrences": 435,
+  "total_payload_tokens": 90158
+}
